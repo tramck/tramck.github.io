@@ -5,44 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pots</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-B9o3yJ2v.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dbh4Mvx-.css">
+    <script type="module" crossorigin src="./assets/index-C1aQId2-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpMAwoQP.css">
   </head>
   <body>
     <aside id="left">
       <h1>Pots</h1>
       <div id="presets" class="buttons"></div>
-      <h2>Profile</h2>
-      <svg id="profile" tabindex="0" role="application" aria-label="Profile curve editor"></svg>
-      <p class="hint">Drag nodes and their handles. Double-click the curve to add a node; Delete removes it.</p>
-      <div id="node-panel">
-        <div class="fields">
-          <label>Radius <input type="number" step="1" data-node="x" /></label>
-          <label>Height <input type="number" step="1" data-node="y" /></label>
-          <label class="check"><input type="checkbox" data-node="smooth" /> Smooth</label>
+
+      <details open>
+        <summary>Profile</summary>
+        <svg id="profile" tabindex="0" role="application" aria-label="Profile curve editor"></svg>
+        <p class="hint">Drag nodes and their handles. Double-click the curve to add a node; Delete removes it.</p>
+        <div id="node-panel">
+          <div class="fields">
+            <label>Radius <input type="number" step="1" data-node="x" /></label>
+            <label>Height <input type="number" step="1" data-node="y" /></label>
+            <label class="check"><input type="checkbox" data-node="smooth" /> Smooth</label>
+          </div>
+          <div class="buttons">
+            <button data-add>Add node</button>
+            <button data-remove>Remove node</button>
+          </div>
         </div>
-        <div class="buttons">
-          <button data-add>Add node</button>
-          <button data-remove>Remove node</button>
-        </div>
-      </div>
-      <div id="body"></div>
+        <div id="body"></div>
+      </details>
+
+      <details>
+        <summary>Handles</summary>
+        <div id="handles"></div>
+      </details>
+
+      <details>
+        <summary>Glaze</summary>
+        <label class="slider"><span>Color</span><input type="color" id="color" /></label>
+        <label class="slider"><span>Gloss</span><input type="range" id="gloss" min="0" max="1" step="0.05" /></label>
+      </details>
     </aside>
 
     <main id="view">
       <div class="buttons overlay">
         <label class="toggle"><input type="checkbox" id="invert" /> Invert</label>
         <button id="reframe">Reset view</button>
-        <button id="png">Save PNG</button>
       </div>
     </main>
 
     <aside id="right">
-      <h2>Handles</h2>
-      <div id="handles"></div>
-      <h2>Glaze</h2>
-      <label class="slider"><span>Color</span><input type="color" id="color" /></label>
-      <label class="slider"><span>Gloss</span><input type="range" id="gloss" min="0" max="1" step="0.05" /></label>
+      <h2>File</h2>
+      <label class="field">Title <input type="text" id="title" value="my pot" maxlength="80" /></label>
+      <div class="buttons">
+        <button id="save">Save</button>
+        <button id="load">Load…</button>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" hidden />
+      <p class="hint">Saves the design as JSON to your downloads.</p>
+
+      <h2>Export</h2>
+      <div class="exports">
+        <button data-export="stl"><b>STL</b><span>3D printing · mm</span></button>
+        <button data-export="3mf"><b>3MF</b><span>3D printing, with units</span></button>
+        <button data-export="obj"><b>OBJ</b><span>CAD and modeling · mm</span></button>
+        <button data-export="glb"><b>GLB</b><span>Blender, with glaze color</span></button>
+        <button data-export="png"><b>PNG</b><span>Picture of the current view</span></button>
+      </div>
+      <p id="status" class="hint" role="status"></p>
     </aside>
   </body>
 </html>
