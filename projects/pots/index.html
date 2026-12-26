@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pots</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-C1aQId2-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BpMAwoQP.css">
+    <script type="module" crossorigin src="./assets/index-fKXjLLR1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cq7AXYEY.css">
   </head>
   <body>
     <aside id="left">
@@ -32,8 +32,29 @@
       </details>
 
       <details>
+        <summary>Foot</summary>
+        <svg id="foot-section" role="img" aria-label="Cross-section of the foot"></svg>
+        <p class="hint">Profile heights start above the ring. The dashed line is where the glaze stops.</p>
+        <div id="foot"></div>
+        <label class="slider"><span>Bare clay color</span><input type="color" id="clay" /></label>
+      </details>
+
+      <details>
         <summary>Handles</summary>
         <div id="handles"></div>
+      </details>
+
+      <details>
+        <summary>Spouts</summary>
+        <label class="field">Style
+          <select id="spout-type">
+            <option value="tube">Tube (teapot)</option>
+            <option value="lip">Pulled lip (pitcher)</option>
+          </select>
+        </label>
+        <div id="spouts"></div>
+        <div id="spout-tube"></div>
+        <div id="spout-lip"></div>
       </details>
 
       <details>
@@ -46,11 +67,14 @@
     <main id="view">
       <div class="buttons overlay">
         <label class="toggle"><input type="checkbox" id="invert" /> Invert</label>
+        <button id="underside">Underside</button>
         <button id="reframe">Reset view</button>
       </div>
     </main>
 
     <aside id="right">
+      <button id="collapse" aria-controls="right-panel" aria-expanded="true" aria-label="Hide file and export panel" title="Hide file and export panel">»</button>
+      <div id="right-panel">
       <h2>File</h2>
       <label class="field">Title <input type="text" id="title" value="my pot" maxlength="80" /></label>
       <div class="buttons">
@@ -69,6 +93,7 @@
         <button data-export="png"><b>PNG</b><span>Picture of the current view</span></button>
       </div>
       <p id="status" class="hint" role="status"></p>
+      </div>
     </aside>
   </body>
 </html>
