@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pots</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-Ba56vybv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-xwue355B.css">
+  </head>
+  <body>
+    <aside id="left">
+      <h1>Pots</h1>
+      <div id="presets" class="buttons"></div>
+      <h2>Profile</h2>
+      <svg id="profile" tabindex="0" role="application" aria-label="Profile curve editor"></svg>
+      <p class="hint">Drag nodes and their handles. Double-click the curve to add a node; Delete removes it.</p>
+      <div id="node-panel">
+        <div class="fields">
+          <label>Radius <input type="number" step="1" data-node="x" /></label>
+          <label>Height <input type="number" step="1" data-node="y" /></label>
+          <label class="check"><input type="checkbox" data-node="smooth" /> Smooth</label>
+        </div>
+        <div class="buttons">
+          <button data-add>Add node</button>
+          <button data-remove>Remove node</button>
+        </div>
+      </div>
+      <div id="body"></div>
+    </aside>
+
+    <main id="view">
+      <div class="buttons overlay">
+        <button id="reframe">Reset view</button>
+        <button id="png">Save PNG</button>
+      </div>
+    </main>
+
+    <aside id="right">
+      <h2>Handles</h2>
+      <div id="handles"></div>
+      <h2>Glaze</h2>
+      <label class="slider"><span>Color</span><input type="color" id="color" /></label>
+      <label class="slider"><span>Gloss</span><input type="range" id="gloss" min="0" max="1" step="0.05" /></label>
+    </aside>
+  </body>
+</html>
